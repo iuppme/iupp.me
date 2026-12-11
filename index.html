@@ -22,6 +22,9 @@
   .key:last-child { border-right:none; }
   .key:hover { background:#f5f5f5; }
   .key.black { position:absolute; top:0; width:72px; height:130px; background:#111; color:#fff; z-index:2; border-radius:0 0 6px 6px; font-size:11px; white-space:nowrap; }
+  .key.nolink { opacity:0.35; cursor:default; }
+  .key.nolink:hover { background:#fff; }
+  .key.black.nolink:hover { background:#111; }
   @media (max-width:700px){ .wrap { flex-direction:column; gap:40px; } }
 </style>
 </head>
@@ -37,11 +40,11 @@
     <div class="keys">
       <a class="key" href="https://github.com/iuppme">GitHub</a>
       <a class="key black" style="left:20%" href="https://x.com/iuppme">X</a>
-      <a class="key" href="#">WhatsApp</a>
-      <a class="key black" style="left:45%" href="#">Ins</a>
-      <a class="key" href="#">Signal</a>
-      <a class="key black" style="left:70%" href="mailto:joe@iupp.me">Email</a>
-      <a class="key" href="#">iMessage</a>
+      <a class="key nolink" href="#">WhatsApp</a>
+      <a class="key black nolink" style="left:45%" href="#">Ins</a>
+      <a class="key nolink" href="#">Signal</a>
+      <a class="key black" style="left:70%" href="mailto:ciao@iupp.me">Email</a>
+      <a class="key" href="sms:ciao@iupp.me">iMessage</a>
     </div>
   </div>
 </div>
