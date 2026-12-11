@@ -38,15 +38,41 @@
   <div class="piano">
     <h2>links</h2>
     <div class="keys">
-      <a class="key" href="https://github.com/iuppme">GitHub</a>
-      <a class="key black nolink" style="left:20%" href="#">X</a>
-      <a class="key nolink" href="#">WhatsApp</a>
-      <a class="key black nolink" style="left:45%" href="#">Ins</a>
-      <a class="key nolink" href="#">Signal</a>
-      <a class="key black" style="left:70%" href="mailto:hey@iupp.me">Email</a>
-      <a class="key" href="sms:hey@iupp.me">iMessage</a>
+      <a class="key" data-note="261.63" href="https://github.com/iuppme">GitHub</a>
+      <a class="key black nolink" data-note="277.18" style="left:20%" href="#">X</a>
+      <a class="key nolink" data-note="293.66" href="#">WhatsApp</a>
+      <a class="key black nolink" data-note="311.13" style="left:45%" href="#">Ins</a>
+      <a class="key nolink" data-note="329.63" href="#">Signal</a>
+      <a class="key black" data-note="349.23" style="left:70%" href="mailto:hey@iupp.me">Email</a>
+      <a class="key" data-note="392.00" href="sms:hey@iupp.me">iMessage</a>
     </div>
   </div>
 </div>
+<script>
+let ctx;
+function play(freq){
+  ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+  if(ctx.state==='suspended') ctx.resume();
+  const o=ctx.createOscillator(), g=ctx.createGain();
+  o.type='sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.2, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.6);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime+0.6);
+}
+document.querySelectorAll('.key').forEach(k=>{
+  k.addEventListener('click', e=>{
+    const f=parseFloat(k.dataset.note||'0');
+    if(f) play(f);
+    const href=k.getAttribute('href');
+    if(href && href!=='#'){
+      e.preventDefault();
+      setTimeout(()=>{ window.location.href=href; }, 250);
+    } else {
+      e.preventDefault();
+    }
+  });
+});
+</script>
 </body>
 </html>
