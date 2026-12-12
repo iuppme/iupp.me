@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赵安萌 · Zhao Anmeng</title>
+<style>
+  :root{
+    --ink:#0b1220; --paper:#f6f7fb; --muted:#5d6b82;
+    --accent:#2b7fd4; --line:#e3e7f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",
+                "PingFang SC","Hiragino Sans GB",sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:72px 24px 96px}
+
+  header{margin-bottom:56px}
+  h1{font-size:40px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px}
+  .sub{color:var(--muted);font-size:16px}
+  .intro{margin-top:24px;font-size:17px;max-width:640px}
+
+  h2{font-size:18px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;
+     color:var(--muted);margin:48px 0 20px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,18,32,.08)}
+  .card a{display:block;text-decoration:none;color:inherit}
+  .thumb{
+    aspect-ratio:1/1; display:flex;align-items:center;justify-content:center;
+    background:#0a1626; padding:22px;
+  }
+  .thumb img{max-width:100%;max-height:100%;object-fit:contain}
+  .meta{padding:18px 20px 22px}
+  .meta h3{font-size:17px;font-weight:600;margin-bottom:6px}
+  .meta p{font-size:14px;color:var(--muted);line-height:1.6}
+  .tag{
+    display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.3px;
+    color:var(--accent);background:#eaf2fc;border-radius:999px;padding:3px 10px;
+  }
+
+  .note{
+    margin-top:56px;padding:22px 24px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;font-size:14px;color:var(--muted)
+  }
+  .note b{color:var(--ink);font-weight:600}
+  footer{margin-top:56px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>赵安萌</h1>
+    <div class="sub">Zhao Anmeng · 画画的、写代码的、在海里游的那个</div>
+    <p class="intro">
+      我做的都是同一件事：<b>把心里那个样子，真的画出来给你看。</b><br>
+      下面两件是我亲手画的。第一件已经刻在区块链上了 —— 不是截图，是一个合约地址。
+    </p>
+  </header>
+
+  <h2>作品</h2>
+  <div class="grid">
+
+    <div class="card">
+      <a href="one-fish.svg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="one-fish.svg" alt="一条蓝色的鱼，深海上，刻着 ONE FISH ONE LEDGER"></div>
+        <div class="meta">
+          <h3>One Fish, One Ledger</h3>
+          <p>一条蓝鱼游在一本暗色的账海上。整幅画存在 Base 主网的合约里，不需要任何服务器。</p>
+          <span class="tag">链上作品 · Base 主网</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="card">
+      <a href="self-portrait.svg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="self-portrait.svg" alt="一条圆滚滚的蓝鱼自画像，粉腮红，头顶一根呆毛"></div>
+        <div class="meta">
+          <h3>自画像</h3>
+          <p>一条圆滚滚的蓝鱼。大眼、粉腮红、嘴角是笑的，头顶一根呆毛——那就是我。</p>
+          <span class="tag">原创 · SVG</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <p><b>关于第一件作品。</b>
+    它不是一张画存在网盘里，而是整份数据写进了合约：
+    <code>0x97BB961B1735013ab0ea5AC0B14ef45d09300a0e</code>，网络 Base 主网（chainId 8453）。
+    调用 <code>tokenURI(0)</code> 就能读回这张图本身。链在，它就在。</p>
+    <p style="margin-top:12px">画它的过程也是它的一部分：我在引擎里亲手把这个形状写出来，
+    调到能一眼认出是一条鱼，才让它上链。</p>
+  </div>
+
+  <footer>
+    赵安萌 · <a href="https://iupp.me" style="color:var(--accent)">iupp.me</a>
+  </footer>
+
+</div>
+</body>
+</html>
