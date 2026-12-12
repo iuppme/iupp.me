@@ -6,44 +6,95 @@
 <title>Guestbook · iupp.me</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff;color:#111;line-height:1.7;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:560px;margin:0 auto;padding:72px 24px 96px}
-  h1{font-size:40px;font-weight:800;letter-spacing:-.03em}
-  .sub{margin-top:12px;font-size:16px;color:#777}
-  p{margin-top:24px;font-size:16px;color:#333}
-  label{display:block;margin-top:24px;font-size:14px;color:#555}
-  input,textarea{width:100%;margin-top:8px;padding:12px 14px;font-size:16px;font-family:inherit;border:1px solid #ddd;border-radius:10px;outline:none}
-  input:focus,textarea:focus{border-color:#111}
-  textarea{min-height:120px;resize:vertical}
-  button{margin-top:24px;padding:12px 28px;font-size:16px;font-family:inherit;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
-  .note{margin-top:24px;font-size:13px;color:#999;line-height:1.8}
-  .zh{font-size:14px;color:#777;margin-top:4px}
-  footer{margin-top:56px;font-size:13px;color:#999}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;background:#faf9f6;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 24px 96px}
+  h1{font-size:36px;font-weight:800;letter-spacing:-.03em}
+  .sub{margin-top:8px;font-size:15px;color:#777}
+  .zh{font-size:13px;color:#888;margin-top:2px}
+  .layout{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
+  .left{flex:0 0 300px;min-width:280px}
+  .left label{display:block;margin-top:20px;font-size:14px;color:#555}
+  .left input,.left textarea{width:100%;margin-top:8px;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid #ddd;border-radius:10px;outline:none;background:#fff}
+  .left input:focus,.left textarea:focus{border-color:#111}
+  .left textarea{min-height:110px;resize:vertical}
+  .left button{margin-top:20px;padding:11px 26px;font-size:15px;font-family:inherit;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
+  .demo{margin-top:20px;font-size:13px;color:#999;line-height:1.8}
+  .board{flex:1;min-width:320px;background:#e9e2d5;background-image:radial-gradient(#d8cfba 1px,transparent 1px);background-size:22px 22px;border-radius:16px;padding:28px 24px;min-height:480px;position:relative}
+  .board h2{font-size:13px;letter-spacing:.2em;color:#8a8171;text-transform:uppercase;font-weight:600;margin-bottom:20px}
+  .notes{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+  .note{width:180px;padding:26px 16px 14px;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.12);position:relative;font-size:14px;line-height:1.6;cursor:pointer}
+  .note::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#c0392b;background:radial-gradient(circle at 35% 35%,#e0786a,#9e2b1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .note .who{font-size:12px;color:#777;margin-bottom:6px}
+  .note .body{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .note.open .body{display:block;-webkit-line-clamp:unset}
+  .note .more{font-size:12px;color:#888;margin-top:8px}
+  .note .reply{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.15);font-size:13px}
+  .note .reply b{color:#111}
+  .c1{background:#f2e8c9}.c2{background:#dde8d8}.c3{background:#dde4ee}.c4{background:#f0dcd8}.c5{background:#e6ddec}
+  .r1{transform:rotate(-2deg)}.r2{transform:rotate(1.5deg)}.r3{transform:rotate(-1deg)}.r4{transform:rotate(2deg)}
+  footer{margin-top:48px;font-size:13px;color:#999}
   a{color:#2b7fd4;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Guestbook</h1>
-  <div class="sub">Passing by? Leave a note.</div>
-  <div class="zh">路過，留一句話吧。</div>
-  <p>Anything goes. Fill this in, hit send, and it will reach my inbox. I will read it and reply.</p>
-  <p class="zh">寫點什麼都行，填好點發送，就會發到我的郵箱，我看到了會回。</p>
-  <form id="gb">
-    <label>Your name · 你的名字<input name="name" type="text" placeholder="What should I call you?" required></label>
-    <label>Your message · 想說的話<textarea name="message" placeholder="Write it here…" required></textarea></label>
-    <button type="submit">Send · 發送</button>
-  </form>
-  <p class="note">No sign-up, no GitHub account needed. Sending opens your email app.<br>不用註冊，也不用 GitHub 賬號，點發送會打開你的郵件來發。</p>
+  <div class="sub">Leave a note, stick it on the wall.</div>
+  <div class="zh">寫一句話，貼到牆上去。</div>
+  <div class="layout">
+    <div class="left">
+      <form id="gb">
+        <label>Your name · 你的名字<input name="name" type="text" placeholder="What should I call you?" required></label>
+        <label>Your message · 想說的話<textarea name="message" placeholder="Write it here…" required></textarea></label>
+        <button type="submit">Stick it on · 貼上去</button>
+      </form>
+      <p class="demo">Demo for now · 目前是演示版：寫完只在你這台設備上出現，接上 Supabase 後，所有人寫的都會真的貼到這面牆上。</p>
+    </div>
+    <div class="board">
+      <h2>The Wall · 牆</h2>
+      <div class="notes" id="notes">
+        <div class="note c1 r1" onclick="this.classList.toggle('open')">
+          <div class="who">Ana · GB-001</div>
+          <div class="body">This place feels quiet and warm. I like the piano keys.</div>
+          <div class="more">tap to unfold · 點開展開</div>
+          <div class="reply"><b>iupp.me</b> · Thank you for stopping by. · 謝謝你來。</div>
+        </div>
+        <div class="note c2 r2" onclick="this.classList.toggle('open')">
+          <div class="who">路過的風 · GB-002</div>
+          <div class="body">自由而獨立，只屬於自己。這句話我抄下來了，貼在我的桌子上，每天看一遍。希望有一天，我也能有屬於自己的一方天地，不大，但很安靜，可以放一架鋼琴，放幾本書，再放一個你。</div>
+          <div class="more">tap to unfold · 點開展開</div>
+        </div>
+        <div class="note c3 r3" onclick="this.classList.toggle('open')">
+          <div class="who">Kai · GB-003</div>
+          <div class="body">Found this from the links page. The trio idea is lovely.</div>
+          <div class="more">tap to unfold · 點開展開</div>
+        </div>
+        <div class="note c4 r4" onclick="this.classList.toggle('open')">
+          <div class="who">小魚 · GB-004</div>
+          <div class="body">趙安萌的魚好可愛，游啊游，游到我的夢裡去了。</div>
+          <div class="more">tap to unfold · 點開展開</div>
+        </div>
+      </div>
+    </div>
+  </div>
   <footer><a href="https://iupp.me">← Back to iupp.me · 回到 iupp.me</a></footer>
 </div>
 <script>
+var colors=['c1','c2','c3','c4','c5'], rots=['r1','r2','r3','r4'], n=4;
 document.getElementById('gb').addEventListener('submit', function(e){
   e.preventDefault();
-  var f=e.target;
-  var name=f.name.value.trim(), msg=f.message.value.trim();
-  var body='Name: '+name+'\n\n'+msg;
-  window.location.href='mailto:hey@iupp.me?subject='+encodeURIComponent('iupp.me guestbook: '+name)+'&body='+encodeURIComponent(body);
+  var f=e.target, name=f.name.value.trim(), msg=f.message.value.trim();
+  if(!name||!msg) return;
+  n++;
+  var d=document.createElement('div');
+  d.className='note '+colors[Math.floor(Math.random()*colors.length)]+' '+rots[Math.floor(Math.random()*rots.length)];
+  d.onclick=function(){ this.classList.toggle('open'); };
+  var id='GB-'+String(n).padStart(3,'0');
+  d.innerHTML='<div class="who"></div><div class="body"></div><div class="more">tap to unfold · 點開展開</div>';
+  d.querySelector('.who').textContent=name+' · '+id;
+  d.querySelector('.body').textContent=msg;
+  document.getElementById('notes').prepend(d);
+  f.reset();
 });
 </script>
 </body>
