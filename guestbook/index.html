@@ -17,6 +17,7 @@
   textarea{min-height:120px;resize:vertical}
   button{margin-top:24px;padding:12px 28px;font-size:16px;font-family:inherit;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
   .note{margin-top:24px;font-size:13px;color:#999;line-height:1.8}
+  .zh{font-size:14px;color:#777;margin-top:4px}
   footer{margin-top:56px;font-size:13px;color:#999}
   a{color:#2b7fd4;text-decoration:none}
 </style>
@@ -25,14 +26,16 @@
 <div class="wrap">
   <h1>Guestbook</h1>
   <div class="sub">Passing by? Leave a note.</div>
+  <div class="zh">路過，留一句話吧。</div>
   <p>Anything goes. Fill this in, hit send, and it will reach my inbox. I will read it and reply.</p>
+  <p class="zh">寫點什麼都行，填好點發送，就會發到我的郵箱，我看到了會回。</p>
   <form id="gb">
-    <label>Your name<input name="name" type="text" placeholder="What should I call you?" required></label>
-    <label>Your message<textarea name="message" placeholder="Write it here…" required></textarea></label>
-    <button type="submit">Send</button>
+    <label>Your name · 你的名字<input name="name" type="text" placeholder="What should I call you?" required></label>
+    <label>Your message · 想說的話<textarea name="message" placeholder="Write it here…" required></textarea></label>
+    <button type="submit">Send · 發送</button>
   </form>
-  <p class="note">No sign-up, no GitHub account needed. Sending opens your email app.</p>
-  <footer><a href="https://iupp.me">← Back to iupp.me</a></footer>
+  <p class="note">No sign-up, no GitHub account needed. Sending opens your email app.<br>不用註冊，也不用 GitHub 賬號，點發送會打開你的郵件來發。</p>
+  <footer><a href="https://iupp.me">← Back to iupp.me · 回到 iupp.me</a></footer>
 </div>
 <script>
 document.getElementById('gb').addEventListener('submit', function(e){
