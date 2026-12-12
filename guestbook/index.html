@@ -110,7 +110,7 @@ document.getElementById('gb').addEventListener('submit', async function(e){
   if(!name||!msg) return;
   var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sticking… · 貼上中…';
   var cnt=await sb.from('notes').select('id',{count:'exact', head:true});
-  var code='GB-'+String((cnt.count||0)+1).padStart(3,'0');
+  var code='iuppme-'+String((cnt.count||0)+1).padStart(3,'0');
   var color=colors[Math.floor(Math.random()*colors.length)];
   var res=await sb.from('notes').insert({code:code, name:name, message:msg, color:color});
   btn.disabled=false; btn.textContent='Stick it on · 貼上去';
