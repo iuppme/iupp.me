@@ -25,7 +25,7 @@
   .notes{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
   .note{width:180px;padding:26px 16px 14px;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.12);position:relative;font-size:14px;line-height:1.6;cursor:pointer}
   .note::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0786a,#9e2b1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
-  .note .who{font-size:12px;color:#777;margin-bottom:6px}
+  .note .who{font-size:11px;color:#bbb;opacity:.75;margin-bottom:6px}
   .note .body{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .note.open .body{display:block;-webkit-line-clamp:unset}
   .note .more{font-size:12px;color:#888;margin-top:8px}
@@ -111,8 +111,8 @@ document.getElementById('gb').addEventListener('submit', async function(e){
   var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sticking… · 貼上中…';
   var now=new Date();
   var day=String(now.getFullYear())+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
-  var today=await sb.from('notes').select('id').like('code','iuppme-'+day+'-%');
-  var code='iuppme-'+day+'-'+String(((today.data||[]).length)+1).padStart(2,'0');
+  var today=await sb.from('notes').select('id').like('code','iuppme'+day+'%');
+  var code='iuppme'+day+String(((today.data||[]).length)+1).padStart(2,'0');
   var color=colors[Math.floor(Math.random()*colors.length)];
   var res=await sb.from('notes').insert({code:code, name:name, message:msg, color:color});
   btn.disabled=false; btn.textContent='Stick it on · 貼上去';
