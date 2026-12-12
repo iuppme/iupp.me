@@ -7,64 +7,59 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;background:#faf9f6;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1080px;margin:0 auto;padding:56px 28px 96px}
-  h1{font-size:36px;font-weight:800;letter-spacing:-.03em}
-  .sub{margin-top:8px;font-size:15px;color:#777}
-  .zh{font-size:13px;color:#888;margin-top:2px}
-  .layout{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
-  .left{flex:0 0 300px;min-width:280px}
-  .left label{display:block;margin-top:20px;font-size:14px;color:#555}
-  .left input,.left textarea{width:100%;margin-top:8px;padding:11px 13px;font-size:15px;font-family:inherit;border:1px solid #ddd;border-radius:10px;outline:none;background:#fff}
-  .left input:focus,.left textarea:focus{border-color:#111}
-  .left textarea{min-height:110px;resize:vertical}
-  .left button{margin-top:20px;padding:11px 26px;font-size:15px;font-family:inherit;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
-  .demo{margin-top:20px;font-size:13px;color:#999;line-height:1.8}
-  .board{flex:1;min-width:320px;background:#e9e2d5;background-image:radial-gradient(#d8cfba 1px,transparent 1px);background-size:22px 22px;border-radius:16px;padding:28px 24px;min-height:480px;position:relative}
-  .board h2{font-size:13px;letter-spacing:.2em;color:#8a8171;text-transform:uppercase;font-weight:600;margin-bottom:20px}
-  .notes{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
-  .note{width:180px;padding:26px 16px 14px;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.12);position:relative;font-size:14px;line-height:1.6;cursor:pointer}
-  .note::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0786a,#9e2b1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
-  .note .who{font-size:11px;color:#bbb;opacity:.75;margin-bottom:6px}
-  .note .body{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;background:#fbfaf7;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:64px 28px 96px}
+  header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid #e8e4dc;padding-bottom:24px}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.03em}
+  header p{font-size:14px;color:#999}
+  .board{margin-top:36px}
+  .notes{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .note{width:200px;min-height:180px;padding:30px 18px 16px;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.10);position:relative;font-size:15px;line-height:1.65}
+  .note::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0786a,#9e2b1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .note .who{font-size:12px;color:#8a8578;margin-bottom:8px;letter-spacing:.02em}
+  .note .code{display:none;font-size:11px;color:#c4beb2}
+  .note.open .code{display:block;margin-top:10px}
+  .note .body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
   .note.open .body{display:block;-webkit-line-clamp:unset}
-  .note .more{font-size:12px;color:#888;margin-top:8px}
-  .note .reply{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.15);font-size:13px}
+  .note .more{display:none;font-size:12px;color:#a39d8f;margin-top:10px}
+  .note.clamped .more{display:block}
+  .note .reply{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.15);font-size:13px;line-height:1.55}
   .note .reply b{color:#111}
-  .note .replyform{margin-top:10px;display:none}
+  .note .replyform{margin-top:12px;display:none}
   .note.open .replyform{display:block}
-  .note .replyform input{width:100%;padding:7px 9px;font-size:13px;font-family:inherit;border:1px solid #ccc;border-radius:7px;margin-top:6px;background:#fff}
+  .note .replyform input{width:100%;padding:7px 9px;font-size:13px;font-family:inherit;border:1px solid #d8d2c4;border-radius:7px;margin-top:6px;background:rgba(255,255,255,.7)}
   .note .replyform button{margin-top:8px;padding:6px 14px;font-size:13px;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
+  .write{background:#fff;border:1px solid #e8e4dc;box-shadow:0 8px 18px rgba(0,0,0,.06);cursor:default}
+  .write::before{background:radial-gradient(circle at 35% 35%,#bbb,#888)}
+  .write input,.write textarea{width:100%;border:none;outline:none;background:transparent;font-family:inherit;font-size:15px;line-height:1.65;color:#111;resize:none}
+  .write input{font-size:14px;color:#666;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
+  .write textarea{min-height:96px}
+  .write textarea::placeholder,.write input::placeholder{color:#bbb}
+  .write button{margin-top:12px;padding:8px 20px;font-size:14px;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
   .c1{background:#f2e8c9}.c2{background:#dde8d8}.c3{background:#dde4ee}.c4{background:#f0dcd8}.c5{background:#e6ddec}
-  .r1{transform:rotate(-2deg)}.r2{transform:rotate(1.5deg)}.r3{transform:rotate(-1deg)}.r4{transform:rotate(2deg)}
-  footer{margin-top:48px;font-size:13px;color:#999}
-  a{color:#2b7fd4;text-decoration:none}
+  .r1{transform:rotate(-1.6deg)}.r2{transform:rotate(1.2deg)}.r3{transform:rotate(-.8deg)}.r4{transform:rotate(1.6deg)}
+  footer{margin-top:56px;font-size:13px;color:#999}
+  footer a{color:#2b7fd4;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Guestbook</h1>
-  <div class="sub">Leave a note, stick it on the wall.</div>
-  <div class="zh">寫一句話，貼到牆上去。</div>
-  <div style="margin-top:20px;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:#999">
-    <span><b style="color:#111;font-weight:600">01</b>&nbsp; New note — left · 新貼 · 左邊</span>
-    <span><b style="color:#111;font-weight:600">02</b>&nbsp; Reply — tap a note · 回覆 · 點開便簽</span>
-  </div>
-  <div class="layout">
-    <div class="left">
-      <form id="gb">
-        <label>Name · 名字<input name="name" type="text" placeholder="What should I call you?" required></label>
-        <label>Message · 留言<textarea name="message" placeholder="Write it here…" required></textarea></label>
-        <button type="submit">Stick it on</button>
-      </form>
-      <p class="demo">It sticks on the wall for everyone to see. · 寫完就貼上牆。</p>
-    </div>
-    <div class="board">
-      <h2>The Wall · 牆</h2>
-      <div class="notes" id="notes"><p style="color:#8a8171;font-size:14px">Loading the wall… · 正在讀牆上的便簽…</p></div>
+  <header>
+    <h1>Guestbook</h1>
+    <p>Leave a note · 寫一句話，貼上去</p>
+  </header>
+  <div class="board">
+    <div class="notes" id="notes">
+      <div class="note write r2" id="write-note">
+        <form id="gb">
+          <input name="name" type="text" placeholder="Your name" required>
+          <textarea name="message" placeholder="Write it here…" required></textarea>
+          <button type="submit">Stick it on</button>
+        </form>
+      </div>
     </div>
   </div>
-  <footer><a href="https://iupp.me">← Back to iupp.me · 回到 iupp.me</a></footer>
+  <footer><a href="https://iupp.me">← Back to iupp.me</a></footer>
 </div>
 <script>
 var SUPABASE_URL='https://oirarpejohkbidlrkwvx.supabase.co';
@@ -74,15 +69,13 @@ var colors=['c1','c2','c3','c4','c5'], rots=['r1','r2','r3','r4'];
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function noteEl(n, replies){
   var d=document.createElement('div');
-  var idx=colors.indexOf(n.color); if(idx<0) idx=(n.id||0)%colors.length; var r=(n.id||0)%rots.length;
-  d.className='note '+colors[idx]+' '+rots[r];
-  var html='<div class="who">'+esc(n.name)+' · '+esc(n.code)+'</div><div class="body">'+esc(n.message)+'</div><div class="more">tap to unfold · 點開展開</div>';
-  (replies||[]).forEach(function(rp){
-    html+='<div class="reply"><b>'+esc(rp.author)+'</b> · '+esc(rp.message)+'</div>';
-  });
-  html+='<div class="replyform"><input type="text" placeholder="Your name · 名字"><input type="text" placeholder="Reply · 回一句"><button type="button">Reply · 回覆</button></div>';
+  var idx=colors.indexOf(n.color); if(idx<0) idx=(n.id||0)%colors.length;
+  d.className='note '+colors[idx]+' '+rots[(n.id||0)%rots.length];
+  var html='<div class="who">'+esc(n.name)+'</div><div class="body">'+esc(n.message)+'</div><div class="code">'+esc(n.code)+'</div><div class="more">···</div>';
+  (replies||[]).forEach(function(rp){ html+='<div class="reply"><b>'+esc(rp.author)+'</b> · '+esc(rp.message)+'</div>'; });
+  html+='<div class="replyform"><input type="text" placeholder="Your name"><input type="text" placeholder="Reply"><button type="button">Reply</button></div>';
   d.innerHTML=html;
-  d.addEventListener('click', function(e){ if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON') d.classList.toggle('open'); });
+  d.addEventListener('click', function(e){ if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='TEXTAREA') d.classList.toggle('open'); });
   var btn=d.querySelector('.replyform button');
   btn.addEventListener('click', async function(){
     var ins=d.querySelectorAll('.replyform input');
@@ -91,35 +84,39 @@ function noteEl(n, replies){
     btn.disabled=true;
     var res=await sb.from('replies').insert({note_id:n.id, author:an, message:am});
     btn.disabled=false;
-    if(res.error){ alert('Could not post the reply. · 回覆沒發出去，再試一次。'); return; }
+    if(res.error){ alert('Could not post the reply.'); return; }
     loadNotes();
+  });
+  requestAnimationFrame(function(){
+    var b=d.querySelector('.body');
+    if(b.scrollHeight>b.clientHeight+4) d.classList.add('clamped');
   });
   return d;
 }
 async function loadNotes(){
   var box=document.getElementById('notes');
   var res=await sb.from('notes').select('*').order('created_at',{ascending:false});
-  if(res.error){ box.innerHTML='<p style="color:#8a8171;font-size:14px">The wall could not load. · 牆沒讀出來，刷新再試一次。</p>'; return; }
+  if(res.error) return;
   var reps=await sb.from('replies').select('*').order('created_at',{ascending:true});
   var byNote={};
   (reps.data||[]).forEach(function(r){ (byNote[r.note_id]=byNote[r.note_id]||[]).push(r); });
-  box.innerHTML='';
-  if(!res.data.length){ box.innerHTML='<p style="color:#8a8171;font-size:14px">No notes yet. Be the first to stick one on. · 牆還是空的，來貼第一張吧。</p>'; return; }
-  res.data.forEach(function(n){ box.appendChild(noteEl(n, byNote[n.id])); });
+  box.querySelectorAll('.note:not(.write)').forEach(function(el){ el.remove(); });
+  var write=document.getElementById('write-note');
+  res.data.forEach(function(n){ box.insertBefore(noteEl(n, byNote[n.id]), write.nextSibling); });
 }
 document.getElementById('gb').addEventListener('submit', async function(e){
   e.preventDefault();
   var f=e.target, name=f.name.value.trim(), msg=f.message.value.trim();
   if(!name||!msg) return;
-  var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sticking… · 貼上中…';
+  var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sticking…';
   var now=new Date();
   var day=String(now.getFullYear())+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
   var today=await sb.from('notes').select('id').like('code','iuppme'+day+'%');
   var code='iuppme'+day+String(((today.data||[]).length)+1).padStart(2,'0');
   var color=colors[Math.floor(Math.random()*colors.length)];
   var res=await sb.from('notes').insert({code:code, name:name, message:msg, color:color});
-  btn.disabled=false; btn.textContent='Stick it on · 貼上去';
-  if(res.error){ alert('Could not stick it on. · 沒貼上去，再試一次。'); return; }
+  btn.disabled=false; btn.textContent='Stick it on';
+  if(res.error){ alert('Could not stick it on.'); return; }
   f.reset(); loadNotes();
 });
 loadNotes();
