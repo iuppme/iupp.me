@@ -8,12 +8,12 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;background:#fbfaf7;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:960px;margin:0 auto;padding:64px 28px 96px}
+  .wrap{max-width:960px;margin:0 auto;padding:64px 28px 96px;position:relative;z-index:1}
   header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid #e8e4dc;padding-bottom:24px}
   h1{font-size:34px;font-weight:700;letter-spacing:-.03em}
   header p{font-size:14px;color:#999}
-  .board{margin-top:36px;position:relative;overflow:hidden}
-  .board::after{content:"";position:absolute;right:-40px;bottom:-60px;width:420px;height:420px;background:url('iuppme-bg.webp') center/cover no-repeat;opacity:.14;pointer-events:none}
+  .board{margin-top:36px;position:relative}
+  body::after{content:"";position:fixed;right:-90px;bottom:-110px;width:560px;height:560px;background:url('iuppme-bg.webp') center/cover no-repeat;opacity:.12;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%)}
   .notes{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;position:relative;z-index:1}
   .note{width:200px;min-height:180px;padding:30px 18px 16px;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.10);position:relative;font-size:15px;line-height:1.65}
   .note::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0786a,#9e2b1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
