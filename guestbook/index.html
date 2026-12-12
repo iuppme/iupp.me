@@ -70,7 +70,7 @@ var colors=['c1','c2','c3','c4','c5'], rots=['r1','r2','r3','r4'];
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function noteEl(n, replies){
   var d=document.createElement('div');
-  var idx=(n.id||0)%colors.length, r=(n.id||0)%rots.length;
+  var idx=colors.indexOf(n.color); if(idx<0) idx=(n.id||0)%colors.length; var r=(n.id||0)%rots.length;
   d.className='note '+colors[idx]+' '+rots[r];
   var html='<div class="who">'+esc(n.name)+' · '+esc(n.code)+'</div><div class="body">'+esc(n.message)+'</div><div class="more">tap to unfold · 點開展開</div>';
   (replies||[]).forEach(function(rp){
