@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guestbook · iupp.me</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;background:#faf9f6;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -23,13 +24,17 @@
   .board h2{font-size:13px;letter-spacing:.2em;color:#8a8171;text-transform:uppercase;font-weight:600;margin-bottom:20px}
   .notes{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
   .note{width:180px;padding:26px 16px 14px;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.12);position:relative;font-size:14px;line-height:1.6;cursor:pointer}
-  .note::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#c0392b;background:radial-gradient(circle at 35% 35%,#e0786a,#9e2b1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .note::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0786a,#9e2b1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
   .note .who{font-size:12px;color:#777;margin-bottom:6px}
   .note .body{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .note.open .body{display:block;-webkit-line-clamp:unset}
   .note .more{font-size:12px;color:#888;margin-top:8px}
   .note .reply{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.15);font-size:13px}
   .note .reply b{color:#111}
+  .note .replyform{margin-top:10px;display:none}
+  .note.open .replyform{display:block}
+  .note .replyform input{width:100%;padding:7px 9px;font-size:13px;font-family:inherit;border:1px solid #ccc;border-radius:7px;margin-top:6px;background:#fff}
+  .note .replyform button{margin-top:8px;padding:6px 14px;font-size:13px;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
   .c1{background:#f2e8c9}.c2{background:#dde8d8}.c3{background:#dde4ee}.c4{background:#f0dcd8}.c5{background:#e6ddec}
   .r1{transform:rotate(-2deg)}.r2{transform:rotate(1.5deg)}.r3{transform:rotate(-1deg)}.r4{transform:rotate(2deg)}
   footer{margin-top:48px;font-size:13px;color:#999}
@@ -48,54 +53,70 @@
         <label>Your message · 想說的話<textarea name="message" placeholder="Write it here…" required></textarea></label>
         <button type="submit">Stick it on · 貼上去</button>
       </form>
-      <p class="demo">Demo for now · 目前是演示版：寫完只在你這台設備上出現，接上 Supabase 後，所有人寫的都會真的貼到這面牆上。</p>
+      <p class="demo">Write it and it sticks on the wall for everyone to see. · 寫完就貼到牆上，所有人都能看到。</p>
     </div>
     <div class="board">
       <h2>The Wall · 牆</h2>
-      <div class="notes" id="notes">
-        <div class="note c1 r1" onclick="this.classList.toggle('open')">
-          <div class="who">Ana · GB-001</div>
-          <div class="body">This place feels quiet and warm. I like the piano keys.</div>
-          <div class="more">tap to unfold · 點開展開</div>
-          <div class="reply"><b>iupp.me</b> · Thank you for stopping by. · 謝謝你來。</div>
-        </div>
-        <div class="note c2 r2" onclick="this.classList.toggle('open')">
-          <div class="who">路過的風 · GB-002</div>
-          <div class="body">自由而獨立，只屬於自己。這句話我抄下來了，貼在我的桌子上，每天看一遍。希望有一天，我也能有屬於自己的一方天地，不大，但很安靜，可以放一架鋼琴，放幾本書，再放一個你。</div>
-          <div class="more">tap to unfold · 點開展開</div>
-        </div>
-        <div class="note c3 r3" onclick="this.classList.toggle('open')">
-          <div class="who">Kai · GB-003</div>
-          <div class="body">Found this from the links page. The trio idea is lovely.</div>
-          <div class="more">tap to unfold · 點開展開</div>
-        </div>
-        <div class="note c4 r4" onclick="this.classList.toggle('open')">
-          <div class="who">小魚 · GB-004</div>
-          <div class="body">趙安萌的魚好可愛，游啊游，游到我的夢裡去了。</div>
-          <div class="more">tap to unfold · 點開展開</div>
-        </div>
-      </div>
+      <div class="notes" id="notes"><p style="color:#8a8171;font-size:14px">Loading the wall… · 正在讀牆上的便簽…</p></div>
     </div>
   </div>
   <footer><a href="https://iupp.me">← Back to iupp.me · 回到 iupp.me</a></footer>
 </div>
 <script>
-var colors=['c1','c2','c3','c4','c5'], rots=['r1','r2','r3','r4'], n=4;
-document.getElementById('gb').addEventListener('submit', function(e){
+var SUPABASE_URL='https://oirarpejohkbidlrkwvx.supabase.co';
+var SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pcmFycGVqb2hrYmlkbHJrd3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzg5MzYsImV4cCI6MjExMjYxNDkzNn0.MfW0f73P8nlQREYV94LfC1VerKBOdfQNmO1i22J4EmA';
+var sb=supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+var colors=['c1','c2','c3','c4','c5'], rots=['r1','r2','r3','r4'];
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function noteEl(n, replies){
+  var d=document.createElement('div');
+  var idx=(n.id||0)%colors.length, r=(n.id||0)%rots.length;
+  d.className='note '+colors[idx]+' '+rots[r];
+  var html='<div class="who">'+esc(n.name)+' · '+esc(n.code)+'</div><div class="body">'+esc(n.message)+'</div><div class="more">tap to unfold · 點開展開</div>';
+  (replies||[]).forEach(function(rp){
+    html+='<div class="reply"><b>'+esc(rp.author)+'</b> · '+esc(rp.message)+'</div>';
+  });
+  html+='<div class="replyform"><input type="text" placeholder="Your name · 名字"><input type="text" placeholder="Reply · 回一句"><button type="button">Reply · 回覆</button></div>';
+  d.innerHTML=html;
+  d.addEventListener('click', function(e){ if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON') d.classList.toggle('open'); });
+  var btn=d.querySelector('.replyform button');
+  btn.addEventListener('click', async function(){
+    var ins=d.querySelectorAll('.replyform input');
+    var an=ins[0].value.trim(), am=ins[1].value.trim();
+    if(!an||!am) return;
+    btn.disabled=true;
+    var res=await sb.from('replies').insert({note_id:n.id, author:an, message:am});
+    btn.disabled=false;
+    if(res.error){ alert('Could not post the reply. · 回覆沒發出去，再試一次。'); return; }
+    loadNotes();
+  });
+  return d;
+}
+async function loadNotes(){
+  var box=document.getElementById('notes');
+  var res=await sb.from('notes').select('*').order('created_at',{ascending:false});
+  if(res.error){ box.innerHTML='<p style="color:#8a8171;font-size:14px">The wall could not load. · 牆沒讀出來，刷新再試一次。</p>'; return; }
+  var reps=await sb.from('replies').select('*').order('created_at',{ascending:true});
+  var byNote={};
+  (reps.data||[]).forEach(function(r){ (byNote[r.note_id]=byNote[r.note_id]||[]).push(r); });
+  box.innerHTML='';
+  if(!res.data.length){ box.innerHTML='<p style="color:#8a8171;font-size:14px">No notes yet. Be the first to stick one on. · 牆還是空的，來貼第一張吧。</p>'; return; }
+  res.data.forEach(function(n){ box.appendChild(noteEl(n, byNote[n.id])); });
+}
+document.getElementById('gb').addEventListener('submit', async function(e){
   e.preventDefault();
   var f=e.target, name=f.name.value.trim(), msg=f.message.value.trim();
   if(!name||!msg) return;
-  n++;
-  var d=document.createElement('div');
-  d.className='note '+colors[Math.floor(Math.random()*colors.length)]+' '+rots[Math.floor(Math.random()*rots.length)];
-  d.onclick=function(){ this.classList.toggle('open'); };
-  var id='GB-'+String(n).padStart(3,'0');
-  d.innerHTML='<div class="who"></div><div class="body"></div><div class="more">tap to unfold · 點開展開</div>';
-  d.querySelector('.who').textContent=name+' · '+id;
-  d.querySelector('.body').textContent=msg;
-  document.getElementById('notes').prepend(d);
-  f.reset();
+  var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sticking… · 貼上中…';
+  var cnt=await sb.from('notes').select('id',{count:'exact', head:true});
+  var code='GB-'+String((cnt.count||0)+1).padStart(3,'0');
+  var color=colors[Math.floor(Math.random()*colors.length)];
+  var res=await sb.from('notes').insert({code:code, name:name, message:msg, color:color});
+  btn.disabled=false; btn.textContent='Stick it on · 貼上去';
+  if(res.error){ alert('Could not stick it on. · 沒貼上去，再試一次。'); return; }
+  f.reset(); loadNotes();
 });
+loadNotes();
 </script>
 </body>
 </html>
