@@ -29,6 +29,7 @@
   .note.clamped .more{display:block}
   .note .reply{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.15);font-size:13px;line-height:1.55}
   .note .reply b{color:#111}
+  .note .reply b.trio{color:#c9a227}
   .note .replyform{margin-top:12px;display:none}
   .note.open .replyform{display:block}
   .note .replyform input{width:100%;padding:7px 9px;font-size:13px;font-family:inherit;border:1px solid #d8d2c4;border-radius:7px;margin-top:6px;background:rgba(255,255,255,.7)}
@@ -79,7 +80,7 @@ function noteEl(n, replies){
   var idx=colors.indexOf(n.color); if(idx<0) idx=(n.id||0)%colors.length;
   d.className='note '+colors[idx]+' '+rots[(n.id||0)%rots.length];
   var html='<div class="who">'+esc(n.name)+'</div><div class="body">'+esc(n.message)+'</div><div class="code">'+esc(n.code)+'</div><div class="more">···</div>';
-  (replies||[]).forEach(function(rp){ html+='<div class="reply"><b>'+esc(rp.author)+'</b> · '+esc(rp.message)+'</div>'; });
+  (replies||[]).forEach(function(rp){ var cls=(rp.author||'').toLowerCase()==='iupp.me'||(rp.author||'').toLowerCase()==='iuppme'?' class="trio"':''; html+='<div class="reply"><b'+cls+'>'+esc(rp.author)+'</b> · '+esc(rp.message)+'</div>'; });
   html+='<div class="replyform"><input type="text" placeholder="Your name"><input type="text" placeholder="Reply"><button type="button">Reply</button></div>';
   d.innerHTML=html;
   d.addEventListener('click', function(e){ if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='TEXTAREA') d.classList.toggle('open'); });
@@ -88,6 +89,11 @@ function noteEl(n, replies){
     var ins=d.querySelectorAll('.replyform input');
     var an=ins[0].value.trim(), am=ins[1].value.trim();
     if(!an||!am) return;
+    // Reserved names: only the site owner may reply as iupp.me / iuppme.
+    // Client-side block only — stops casual impersonation; a determined caller
+    // can still hit the API directly.
+    var reserved=['iupp.me','iuppme'];
+    if(reserved.indexOf(an.toLowerCase())>=0){ alert('This name is reserved for the site owner — please use your own name.'); return; }
     btn.disabled=true;
     var res=await sb.from('replies').insert({note_id:n.id, author:an, message:am});
     btn.disabled=false;
