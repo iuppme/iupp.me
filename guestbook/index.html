@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guestbook · iupp.me</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;background:#fff;color:#111;line-height:1.7;-webkit-font-smoothing:antialiased}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff;color:#111;line-height:1.7;-webkit-font-smoothing:antialiased}
   .wrap{max-width:560px;margin:0 auto;padding:72px 24px 96px}
   h1{font-size:40px;font-weight:800;letter-spacing:-.03em}
   .sub{margin-top:12px;font-size:16px;color:#777}
@@ -24,23 +24,23 @@
 <body>
 <div class="wrap">
   <h1>Guestbook</h1>
-  <div class="sub">路过，留一句话吧</div>
-  <p>写点什么都行，填好点发送，就会发到我的邮箱，我看到了会回。</p>
+  <div class="sub">Passing by? Leave a note.</div>
+  <p>Anything goes. Fill this in, hit send, and it will reach my inbox. I will read it and reply.</p>
   <form id="gb">
-    <label>你的名字<input name="name" type="text" placeholder="怎么称呼你" required></label>
-    <label>想说的话<textarea name="message" placeholder="写在这里…" required></textarea></label>
-    <button type="submit">发送</button>
+    <label>Your name<input name="name" type="text" placeholder="What should I call you?" required></label>
+    <label>Your message<textarea name="message" placeholder="Write it here…" required></textarea></label>
+    <button type="submit">Send</button>
   </form>
-  <p class="note">不用注册，也不用 GitHub 账号，点发送会打开你的邮件来发。</p>
-  <footer><a href="https://iupp.me">← 回到 iupp.me</a></footer>
+  <p class="note">No sign-up, no GitHub account needed. Sending opens your email app.</p>
+  <footer><a href="https://iupp.me">← Back to iupp.me</a></footer>
 </div>
 <script>
 document.getElementById('gb').addEventListener('submit', function(e){
   e.preventDefault();
   var f=e.target;
   var name=f.name.value.trim(), msg=f.message.value.trim();
-  var body='名字：'+name+'\n\n'+msg;
-  window.location.href='mailto:hey@iupp.me?subject='+encodeURIComponent('iupp.me 留言：'+name)+'&body='+encodeURIComponent(body);
+  var body='Name: '+name+'\n\n'+msg;
+  window.location.href='mailto:hey@iupp.me?subject='+encodeURIComponent('iupp.me guestbook: '+name)+'&body='+encodeURIComponent(body);
 });
 </script>
 </body>
