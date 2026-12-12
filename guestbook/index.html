@@ -109,8 +109,10 @@ document.getElementById('gb').addEventListener('submit', async function(e){
   var f=e.target, name=f.name.value.trim(), msg=f.message.value.trim();
   if(!name||!msg) return;
   var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sticking… · 貼上中…';
-  var cnt=await sb.from('notes').select('id',{count:'exact', head:true});
-  var code='iuppme-'+String((cnt.count||0)+1).padStart(3,'0');
+  var now=new Date();
+  var day=String(now.getFullYear())+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  var today=await sb.from('notes').select('id').like('code','iuppme-'+day+'-%');
+  var code='iuppme-'+day+'-'+String(((today.data||[]).length)+1).padStart(2,'0');
   var color=colors[Math.floor(Math.random()*colors.length)];
   var res=await sb.from('notes').insert({code:code, name:name, message:msg, color:color});
   btn.disabled=false; btn.textContent='Stick it on · 貼上去';
